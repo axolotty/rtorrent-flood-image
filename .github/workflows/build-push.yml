@@ -46,6 +46,10 @@ jobs:
             echo "build de $rt-$fl"
           fi
 
+      # arm64 émulé par QEMU : compilation rtorrent plus lente, mais un seul job
+      - if: steps.vars.outputs.skip != 'true'
+        uses: docker/setup-qemu-action@v3
+
       - if: steps.vars.outputs.skip != 'true'
         uses: docker/setup-buildx-action@v3
 
@@ -66,6 +70,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          platforms: linux/amd64,linux/arm64
           push: true
           build-args: |
             RTORRENT_VERSION=${{ steps.vars.outputs.rtorrent_version }}

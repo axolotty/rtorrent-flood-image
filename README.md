@@ -120,7 +120,7 @@ docker pull ghcr.io/axolotty/rtorrent-flood-image:latest
 - Tags are `<rtorrent-version>-<flood-version>`, for example `v0.16.29-4.18.1`, plus `latest`.
 - A scheduled CI job rebuilds the image every Monday on the latest `rakshasa/rtorrent` and
   `jesec/flood` releases, and skips the build when that pair is already published.
-- `linux/amd64` only for now.
+- Multi-arch: `linux/amd64` and `linux/arm64`.
 
 ### Build
 
